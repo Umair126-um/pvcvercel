@@ -1,0 +1,85 @@
+.about {
+  position: relative;
+  padding: 120px 80px;
+  background: var(--ink-soft);
+  overflow: hidden;
+}
+
+.topLine {
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 80px;
+  transform-origin: left;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.heading em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--cream);
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 16px;
+  transition: gap 0.3s;
+}
+
+.link:hover { gap: 16px; }
+
+/* Background decorative text */
+.bgText {
+  position: absolute;
+  right: -20px;
+  bottom: -40px;
+  font-family: var(--font-display);
+  font-size: clamp(120px, 18vw, 260px);
+  font-weight: 300;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(184,151,90,0.06);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .about { padding: 80px 24px; }
+  .grid { grid-template-columns: 1fr; gap: 40px; }
+}

@@ -1,0 +1,127 @@
+.cities {
+  padding: 120px 80px;
+  background: var(--ink);
+}
+
+.header {
+  margin-bottom: 64px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.heading em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  border: 1px solid rgba(184,151,90,0.12);
+  overflow: hidden;
+  transition: border-color 0.4s;
+  cursor: pointer;
+}
+
+.card:hover { border-color: rgba(184,151,90,0.4); }
+
+.cardImage {
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .cardImage { transform: scale(1.03); }
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.8) 0%, transparent 60%);
+}
+
+.cardBody {
+  padding: 36px 40px 40px;
+  background: var(--ink-soft);
+}
+
+.cardTag {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.cardDesc {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--cream);
+  opacity: 0.6;
+  margin-bottom: 28px;
+}
+
+.cardPlots {
+  font-size: 13px;
+  color: var(--cream);
+  opacity: 0.5;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardPlots span {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 1;
+}
+
+.cardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: gap 0.3s;
+}
+
+.cardCta:hover { gap: 14px; }
+
+@media (max-width: 900px) {
+  .cities { padding: 80px 24px; }
+  .cards { grid-template-columns: 1fr; }
+  .cardImage { height: 260px; }
+}

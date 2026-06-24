@@ -1,0 +1,227 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+/* Curtain */
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  z-index: 20;
+  transform-origin: top;
+}
+
+/* Media */
+.media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.mediaPlaceholder {
+  width: 100%;
+  height: 120%;
+  background:
+    radial-gradient(ellipse at 30% 60%, #1a2a1a 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 30%, #1a1a2e 0%, transparent 55%),
+    linear-gradient(160deg, #0a0a0a 0%, #111118 50%, #0d0d0d 100%);
+  position: relative;
+}
+
+/* Subtle grid */
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(184,151,90,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,151,90,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Gradient */
+.gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13,13,13,0.95) 0%,
+    rgba(13,13,13,0.4) 50%,
+    rgba(13,13,13,0.1) 100%
+  );
+  z-index: 2;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 10;
+  padding: 0 80px 100px;
+  max-width: 900px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 120px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 32px;
+  perspective: 800px;
+}
+
+.wordWrap {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-right: 0.25em;
+  vertical-align: bottom;
+}
+
+.sub {
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--cream);
+  opacity: 0.65;
+  margin-bottom: 48px;
+}
+
+/* CTAs */
+.ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  padding: 16px 40px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.ctaPrimary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.ctaSecondary {
+  padding: 16px 40px;
+  border: 1px solid rgba(240,235,225,0.3);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.ctaSecondary:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* Scroll indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 48px;
+  right: 80px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(0.6); }
+}
+
+.scrollIndicator span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  writing-mode: vertical-rl;
+}
+
+/* Spinning badge */
+.badge {
+  position: absolute;
+  bottom: 48px;
+  left: 80px;
+  z-index: 10;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badgeSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 16s linear infinite;
+  fill: none;
+}
+
+.badgeSvg text {
+  fill: var(--ash);
+  font-size: 11.5px;
+  font-family: var(--font-body);
+  letter-spacing: 1px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.badgeYear {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gold);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .content { padding: 0 24px 80px; }
+  .scrollIndicator { right: 24px; bottom: 32px; }
+  .badge { left: 24px; bottom: 32px; width: 80px; height: 80px; }
+  .badgeSvg text { font-size: 10px; }
+}
